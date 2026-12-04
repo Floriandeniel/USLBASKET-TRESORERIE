@@ -6,6 +6,7 @@ const { URL } = require("node:url");
 
 const auth = require("./auth.js");
 const store = require("./db.js");
+const clubImpact = require("./club-impact-export.js");
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, "..", "public");
@@ -118,6 +119,8 @@ const server = http.createServer(async (req, res) => {
   const method = req.method;
 
   try {
+    if (clubImpact.handle(req, res, pathname, method, store, sendJson)) return;
+
     if (pathname === "/api/health" && method === "GET") {
       return sendJson(res, 200, { ok: true });
     }
